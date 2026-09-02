@@ -22,6 +22,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Public+Sans:wght@400;600&display=swap">
 
+<!-- LCP del hero: se precarga el AVIF; el type hace que el navegador que no lo soporte no lo baje -->
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+      href="assets/hero-territorio.avif"
+      imagesrcset="assets/hero-territorio-960.avif 960w, assets/hero-territorio.avif 1920w"
+      imagesizes="100vw">
+
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://connort-landing.vercel.app/#empresa","name":"CONNORT S.A.C.",
@@ -170,17 +176,39 @@ a{color:var(--primary)}
 @media (min-width:1000px){.nav{display:flex}.head__cta{display:inline-flex}}
 
 /* ---------- hero ----------
-   Etapa 1: el titular ocupa el ancho completo (referencia 21st 19077) y debajo
-   se abre la reticula 7/5: a la izquierda subtitulo, CTAs y linea de capacidad;
-   a la derecha la banda de dibujo tecnico con su leyenda DEBAJO de la imagen.
-   En celular todo cae en una columna y la banda queda tras los CTAs, para que
-   el CTA primario siga sobre el pliegue en 375x667.                          */
-.hero{padding-block:clamp(28px,4vw,56px) clamp(48px,7vw,104px)}
-.hero h1{margin-bottom:clamp(24px,3vw,34px);max-width:30ch;text-wrap:balance}
-.hero__grid{display:grid;gap:clamp(28px,4vw,56px)}
-@media (min-width:1000px){.hero__grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
-.hero .lead{margin-bottom:28px}
-.hero__ctas{display:flex;flex-wrap:wrap;gap:12px}
+   Etapa H (02/09/2026): variante A "Territorio del norte", formula F1 de
+   hero-imponente.md. Fotografia referencial a sangre del norte del Peru y
+   bloque de texto anclado ARRIBA a la izquierda, sobre el cielo. El velo es
+   un gradiente vertical: fuerte donde vive el texto, casi nulo abajo, donde
+   viven la carretera y el camion que dan la escala. Leyenda honesta DEBAJO
+   del hero, nunca una pastilla encima de la foto.                           */
+.hero{position:relative;color:#fff;display:flex;align-items:flex-start;overflow:hidden;
+  min-height:min(560px,70dvh);
+  padding-block:clamp(30px,5vw,54px) clamp(40px,6vw,72px)}
+@media (min-width:1000px){.hero{min-height:640px}}
+.hero__foto{position:absolute;inset:0;background:#9D8F82}   /* color de reserva = tono medio de la foto, sin CLS */
+.hero__foto picture{position:absolute;inset:0;display:block}
+.hero__foto img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 52%;display:block}
+.hero__velo{position:absolute;inset:0;
+  background:linear-gradient(180deg,
+    rgba(20,22,36,.58) 0%,
+    rgba(20,22,36,.55) 44%,
+    rgba(20,22,36,.30) 68%,
+    rgba(20,22,36,.10) 88%,
+    rgba(20,22,36,.06) 100%)}
+.hero .wrap{position:relative;width:100%}
+.hero h1{max-width:19ch;text-wrap:balance}
+.hero .lead{color:#fff;margin:clamp(18px,2.4vw,26px) 0 0;max-width:46ch}
+.hero .btn--fantasma{border-color:rgba(255,255,255,.55)}
+.hero .capac{border-top-color:rgba(255,255,255,.34);color:rgba(255,255,255,.92)}
+.hero .capac b{color:#fff}
+/* leyenda honesta: siempre DEBAJO del hero, alineada al borde del contenido */
+.leyenda{padding-block:14px 0}
+@media (max-width:767px){.leyenda{padding-right:76px}}
+.leyenda p{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0;
+  max-width:none;font-size:13px;line-height:1.45;color:var(--text-66)}
+.leyenda p span:first-child{max-width:62ch}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .hero__ctas .btn{flex:1 1 240px}
 @media (min-width:560px){.hero__ctas .btn{flex:0 0 auto}}
 
@@ -193,19 +221,15 @@ a{color:var(--primary)}
   font-size:13.5px;line-height:1.55;color:var(--text-72)}
 .capac li{white-space:nowrap}
 .capac b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
-@media (min-width:760px){.capac{font-size:14.5px;padding-top:15px;gap:6px 30px}}
+@media (min-width:760px){
+  .capac{font-size:14.5px;padding-top:15px;gap:0;flex-wrap:nowrap}
+  .capac li+li{padding-left:22px;margin-left:22px;border-left:1px solid var(--linea)}
+  .hero .capac li+li{border-left-color:rgba(255,255,255,.34)}
+}
 
-/* banda de dibujo tecnico: reemplaza al panel del logo ampliado */
-.hero__banda{margin:0}
-.hero__banda img{display:block;width:100%;height:auto}
-.hero__pie{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
-  margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--text-66)}
-.hero__pie span:first-child{max-width:44ch}
-/* tratamiento uniforme de toda ilustracion generada, aqui y en las fichas:
-   mismo fondo normalizado y separacion por filete. En el hero el filete lo
-   pone la propia imagen; en las fichas lo pone la celda del marco.          */
+/* tratamiento uniforme de toda ilustracion generada en las fichas de obra:
+   mismo fondo normalizado y separacion por filete, que pone la celda del marco. */
 img[alt^="Ilustración técnica"]{background:var(--surface)}
-.hero__banda img{border:1px solid var(--linea)}
 
 /* ---------- franja de datos (color block) ----------
    Etapa 2: deja de ser cuatro bloques del mismo peso. Un dato dominante en
@@ -488,15 +512,27 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 <main id="contenido">
 
 <!-- ============ 1. HERO ============ -->
-<section class="sec hero" data-sec="hero">
+<section class="hero" data-sec="hero">
+  <div class="hero__foto">
+    <picture>
+      <source type="image/avif" sizes="100vw"
+              srcset="assets/hero-territorio-960.avif 960w, assets/hero-territorio.avif 1920w">
+      <img src="assets/hero-territorio.webp" width="1920" height="815"
+           sizes="100vw"
+           srcset="assets/hero-territorio-960.webp 960w, assets/hero-territorio.webp 1920w"
+           fetchpriority="high" decoding="async"
+           alt="Imagen referencial: carretera asfaltada que cruza los cerros áridos del norte del Perú al amanecer, con un camión de carga a lo lejos">
+    </picture>
+    <div class="hero__velo" aria-hidden="true"></div>
+  </div>
   <div class="wrap">
     <h1>Obras civiles, saneamiento y estructuras metálicas en Piura</h1>
-    <div class="hero__grid">
     <div>
-      <p class="lead">Ejecutamos obras para entidades públicas y empresas privadas. Desde 2021, con base en Piura y cobertura en el norte.</p>
+    <div>
+      <p class="lead">Ejecutamos obras para entidades públicas y empresas privadas, con equipo y personal propios.</p>
       <div class="hero__ctas">
-        <a class="btn btn--primario" href="#cotizar" data-ev="form_open" data-ev-lab="hero">Solicitar cotización</a>
-        <a class="btn btn--linea" target="_blank" rel="noopener" data-ev="whatsapp" data-ev-lab="hero"
+        <a class="btn btn--claro" href="#cotizar" data-ev="form_open" data-ev-lab="hero">Solicitar cotización</a>
+        <a class="btn btn--fantasma" target="_blank" rel="noopener" data-ev="whatsapp" data-ev-lab="hero"
            href="https://wa.me/51917465904?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20CONNORT.%20Necesito%20una%20cotizaci%C3%B3n%20de%20obra.%20El%20proyecto%20es%3A%20">
           <svg class="btn__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.16c-.24.68-1.42 1.32-1.95 1.36-.53.05-1.02.24-3.45-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.2-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.37.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.09 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.36Z"/></svg>
           Escribir por WhatsApp
@@ -510,17 +546,16 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
       </ul>
     </div>
 
-    <figure class="hero__banda">
-      <img src="assets/hero-obra.webp" width="1280" height="731" fetchpriority="high" decoding="async"
-           alt="Ilustración técnica referencial: red de agua potable con buzones y tubería bajo una calle, con el pórtico de una nave metálica al fondo">
-      <figcaption class="hero__pie">
-        <span>Ilustración técnica referencial. Se reemplaza con fotos de obras de CONNORT.</span>
-        <span class="demo-tag">Ejemplo — se reemplaza con tus datos reales</span>
-      </figcaption>
-    </figure>
     </div>
   </div>
 </section>
+
+<!-- Leyenda honesta de la imagen del hero: SIEMPRE debajo, nunca encima -->
+<div class="leyenda">
+  <div class="wrap">
+    <p><span>Imagen referencial del norte del Perú. No corresponde a una obra ejecutada por CONNORT.</span></p>
+  </div>
+</div>
 
 <!-- ============ 2. FRANJA DE DATOS ============ -->
 <section class="datos" data-sec="confianza">
