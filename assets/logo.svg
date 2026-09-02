@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-labelledby="connort-logo-t">
+  <title id="connort-logo-t">CONNORT S.A.C. Constructora del Norte. Integramos servicios y proyectos.</title>
+  <g fill="none">
+    <text x="150" y="26" text-anchor="middle" fill="#2F376F"
+      font-family="Archivo, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif"
+      font-size="17" font-weight="700" letter-spacing="3.1">CONSTRUCTORA DEL NORTE</text>
+    <rect x="52" y="36" width="196" height="2" fill="#2F376F"/>
+    <path d="M 195.8 52.5 A 66.0 66.0 0 1 0 195.8 147.5" fill="none" stroke="#2F376F" stroke-width="13"/>
+      <rect x="114.0" y="56.0" width="40.0" height="94.0" fill="#2F376F"/>
+      <rect x="159.0" y="86.0" width="44.0" height="64.0" fill="#2F376F"/>
+      <rect x="118.0" y="60.8" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="118.0" y="73.5" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="118.0" y="86.2" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="118.0" y="99.0" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="118.0" y="111.8" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="118.0" y="124.5" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="118.0" y="137.2" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="130.0" y="60.8" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="130.0" y="73.5" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="130.0" y="86.2" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="130.0" y="99.0" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="130.0" y="111.8" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="130.0" y="124.5" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="130.0" y="137.2" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="142.0" y="60.8" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="142.0" y="73.5" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="142.0" y="86.2" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="142.0" y="99.0" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="142.0" y="111.8" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="142.0" y="124.5" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="142.0" y="137.2" width="8" height="8" fill="#FFFFFF"/>
+      <rect x="163.2" y="92.4" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="163.2" y="106.8" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="163.2" y="121.2" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="163.2" y="135.6" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="176.5" y="92.4" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="176.5" y="106.8" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="176.5" y="121.2" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="176.5" y="135.6" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="189.8" y="92.4" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="189.8" y="106.8" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="189.8" y="121.2" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="189.8" y="135.6" width="9" height="8" fill="#FFFFFF"/>
+      <rect x="102" y="150" width="106" height="7" fill="#2F376F"/>
+    <text x="150" y="220" text-anchor="middle" fill="#2F376F"
+      font-family="Archivo, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif"
+      font-size="42" font-weight="700" letter-spacing="0.5">CONNORT S.A.C.</text>
+    <rect x="52" y="238" width="196" height="2" fill="#2F376F"/>
+    <text x="150" y="264" text-anchor="middle" fill="#2F376F"
+      font-family="Archivo, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif"
+      font-size="15" font-weight="600" letter-spacing="2.4">INTEGRAMOS SERVICIOS</text>
+    <text x="150" y="285" text-anchor="middle" fill="#2F376F"
+      font-family="Archivo, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif"
+      font-size="15" font-weight="600" letter-spacing="2.4">&amp; PROYECTOS</text>
+  </g>
+</svg>
